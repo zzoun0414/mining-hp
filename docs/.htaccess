@@ -1,0 +1,5 @@
+Options -Indexes
+
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.altankhuleg-r\.com$ [NC]
+RewriteRule ^(.*)$ https://altankhuleg-r.com/$1 [L,R=301]
