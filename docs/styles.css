@@ -256,7 +256,25 @@ ul,ol{margin:0;padding:0;list-style:none}
 .brand-name{font-family:var(--serif-en);font-size:15px;letter-spacing:.22em;color:var(--brand-color);white-space:nowrap}
 .brand-sub{font-family:var(--serif-en);font-size:9.5px;letter-spacing:.34em;color:var(--muted);white-space:nowrap}
 
-.site-nav{display:flex;align-items:center;gap:clamp(10px,1.5vw,20px)}
+/* gap trimmed from clamp(10px,1.5vw,20px) when the NEWS divider (below)
+   was added: .container caps at 1180px regardless of viewport — this row
+   never gets more horizontal room past that width, it's not a "wider
+   screen" problem — so the divider's own flex item plus its extra gap
+   (one more nav item now needs a gap on each side of it) had to come from
+   somewhere. Confirmed by testing: the previous gap value, plus the
+   divider, wrapped individual labels mid-word even at 1600px viewport
+   (container-capped width, same at 1600 as at 1180) before this trim. */
+.site-nav{display:flex;align-items:center;gap:clamp(8px,1.2vw,16px)}
+/* NEWS (お知らせ) added 2026-12 as an 8th item read as one undifferentiated
+   row of text — a thin rule sets it apart from the "about the company"
+   cluster (会社紹介～取扱資源) as its own, secondary kind of content, giving
+   the eye a pause point instead of 8 same-weight links in a row. Footer nav
+   doesn't need this: it already wraps (flex-wrap:wrap) with a generous gap,
+   so it was never visually cramped the way the single-line header nav was. */
+.nav-divider{width:1px;height:14px;background:var(--line);flex:none}
+@media (max-width:1180px){
+  .nav-divider{display:none}
+}
 .site-nav a{
   font-family:var(--serif-en);
   font-size:12px;letter-spacing:.13em;color:var(--ink-soft);
